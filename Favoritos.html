@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favoritos — AeroSync</title>
+  <meta name="description" content="Suas rotas e destinos favoritos salvos na AeroSync.">
+  <link rel="stylesheet" href="estilo2.css">
+</head>
+<body>
+
+  <header class="cabecalho-site">
+    <div class="caixa cabecalho-site__barra">
+      <a href="home.html" class="marca">
+        <img src="logo.png2.png" alt="" class="marca__icone">
+        AeroSync
+      </a>
+
+      <button class="botao-icone menu-alternar" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">☰</button>
+
+      <nav class="menu-principal" id="menu-principal">
+        <a href="home.html">Início</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="historico.html">Histórico</a>
+        <a href="favoritos.html" aria-current="page">Favoritos</a>
+        <a href="informacoes.html">Informações</a>
+      </nav>
+
+      <div class="icones-cabecalho">
+         <a href="informacoes.html#notificacoes" class="botao-icone" aria-label="Notificações"><img src="sino.png" alt="notificação"></a>
+        <a href="perfil.html" class="botao-icone" aria-label="Meu perfil"><img src="perfil-de-usuario.png" alt="perfil"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="caixa">
+    <div class="cabecalho-pagina">
+      <p class="rotulo">Rotas salvas</p>
+      <h1>Favoritos</h1>
+    </div>
+
+    <div class="grade-favoritos largura-media">
+
+      <article class="cartao-favorito">
+        <button class="botao-icone" aria-label="Remover dos favoritos">★</button>
+        <p class="rota">São Paulo → Curitiba</p>
+        <p class="texto-legenda-pequena">Empresa: Saers · Avião</p>
+        <a href="viagem.html" class="botao botao-secundario botao-favorito">Reservar novamente</a>
+      </article>
+
+      <article class="cartao-favorito">
+        <button class="botao-icone" aria-label="Remover dos favoritos">★</button>
+        <p class="rota">Rio de Janeiro → São Paulo</p>
+        <p class="texto-legenda-pequena">Empresa: Saers · Helicóptero</p>
+        <a href="viagem.html" class="botao botao-secundario botao-favorito">Reservar novamente</a>
+      </article>
+
+      <article class="cartao-favorito">
+        <button class="botao-icone" aria-label="Remover dos favoritos">★</button>
+        <p class="rota">São Paulo → Florianópolis</p>
+        <p class="texto-legenda-pequena">Empresa: Saers · Avião</p>
+        <a href="viagem.html" class="botao botao-secundario botao-favorito">Reservar novamente</a>
+      </article>
+
+      <article class="cartao-favorito">
+        <button class="botao-icone" aria-label="Remover dos favoritos">★</button>
+        <p class="rota">Curitiba → Foz do Iguaçu</p>
+        <p class="texto-legenda-pequena">Empresa: Saers · Helicóptero</p>
+        <a href="viagem.html" class="botao botao-secundario botao-favorito">Reservar novamente</a>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="rodape-site rodape-espaco">
+    © 2026 AeroSync — Mobilidade executiva.
+  </footer>
+
+  <nav class="menu-inferior" aria-label="Navegação principal">
+    <div class="menu-inferior__lista">
+     <a href="informacoes.html"><span class="icones" aria-hidden="true"><img src="informacoes.png"></span>Informações</a>
+      <a href="home.html" aria-current="page"><span class="icones" aria-hidden="true"><img src="botao-de-inicio.png"></span>Início</a>
+      <a href="perfil.html"><span class="icones" aria-hidden="true"><img src="config.png"></span>Perfil</a>
+    </div>
+  </nav>
+
+  <script>
+    const alternador = document.querySelector('.menu-alternar');
+    const menu = document.querySelector('.menu-principal');
+    alternador.addEventListener('click', () => {
+      const aberto = menu.classList.toggle('aberto');
+      alternador.setAttribute('aria-expanded', aberto);
+    });
+  </script>
+</body>
+</html>

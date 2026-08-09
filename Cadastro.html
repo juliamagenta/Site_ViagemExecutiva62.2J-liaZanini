@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar conta — AeroSync</title>
+  <meta name="description" content="Crie sua conta corporativa na AeroSync.">
+  <link rel="stylesheet" href="estilo2.css">
+</head>
+<body>
+
+  <main class="area-login">
+    <section class="cartao-login" aria-labelledby="titulo-login">
+
+      <div class="cartao-login__cabecalho">
+        <div class="marca">
+          <img src="logo.png2.png" alt="" class="marcazinha">
+          AeroSync
+        </div>
+      </div>
+
+      <nav class="abas-login" aria-label="Alternar entre login e cadastro">
+        <a href="index.html">Entrar</a>
+        <a href="cadastro.html" aria-current="true">Cadastre-se</a>
+      </nav>
+
+      <div class="avatar-login" aria-hidden="true"><img src="perfil-de-usuario.png" alt="perfil"></div>
+      
+
+      <h1 id="titulo-login" class="oculto-visualmente">Criar conta na AeroSync</h1>
+
+      <form action="home.html" method="get">
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" placeholder="Escreva..." required>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="Escreva..." required>
+        </div>
+
+        <div class="campo">
+          <label for="documento">CPF / Passaporte</label>
+          <input type="text" id="documento" name="documento" placeholder="Escreva..." required>
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="Escreva..." required>
+        </div>
+
+        <button type="submit" class="botao botao-primario botao-bloco">Criar minha conta</button>
+      </form>
+
+      <p class="texto-rodape-login">
+        Já tem conta? <a href="index.html" class="link-destaque">Entrar</a>
+      </p>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu perfil — AeroSync</title>
+  <meta name="description" content="Gerencie seus dados pessoais na AeroSync.">
+  <link rel="stylesheet" href="estilo2.css">
+</head>
+<body>
+
+  <header class="cabecalho-site">
+    <div class="caixa cabecalho-site__barra">
+      <a href="home.html" class="marca">
+        <img src="logo.png2.png" alt="" class="marca__icone">
+        AeroSync
+      </a>
+
+      <button class="botao-icone menu-alternar" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">☰</button>
+
+      <nav class="menu-principal" id="menu-principal">
+        <a href="home.html">Início</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="historico.html">Histórico</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="informacoes.html">Informações</a>
+      </nav>
+
+      <div class="icones-cabecalho">
+         <a href="informacoes.html#notificacoes" class="botao-icone" aria-label="Notificações"><img src="sino.png" alt="notificação"></a>
+        <a href="perfil.html" class="botao-icone" aria-label="Meu perfil"><img src="perfil-de-usuario.png" alt="perfil"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="caixa">
+    <div class="cabecalho-pagina">
+      <p class="rotulo">Sua conta</p>
+      <h1>Seu perfil</h1>
+    </div>
+
+    <section class="cartao cartao-perfil">
+      <div class="avatar-login" aria-hidden="true">👤</div>
+
+      <form>
+        <div class="campo">
+          <label for="p-email">E-mail</label>
+          <input type="email" id="p-email" value="empresario@gmail.com">
+        </div>
+        <div class="campo">
+          <label for="p-doc">CPF / Passaporte</label>
+          <input type="text" id="p-doc" value="8903-9493-93">
+        </div>
+        <div class="campo">
+          <label for="p-senha">Senha</label>
+          <input type="password" id="p-senha" value="senha123">
+        </div>
+
+        <button type="submit" class="botao botao-primario botao-bloco">Salvar alterações</button>
+      </form>
+
+      <a href="index.html" class="botao botao-secundario botao-bloco botao-sair">Sair da conta</a>
+    </section>
+  </main>
+
+  <section class="suporte" aria-labelledby="titulo-suporte">
+    <div class="caixa suporte__grade">
+      <div>
+        <h2 id="titulo-suporte">Suporte</h2>
+        <p class="texto-suporte">Dúvidas ou feedbacks? Fale conosco caso necessário.</p>
+      </div>
+      <address>
+        Telefone: (51) 4950-39302<br>
+        Instagram: @Aerovoos_S<br>
+        <a href="informacoes.html" class="link-destaque">Ver central de informações →</a>
+      </address>
+    </div>
+  </section>
+
+  <footer class="rodape-site">
+    © 2026 AeroSync — Mobilidade executiva.
+  </footer>
+
+  <nav class="menu-inferior" aria-label="Navegação principal">
+    <div class="menu-inferior__lista">
+ <a href="informacoes.html"><span class="icones" aria-hidden="true"><img src="informacoes.png"></span>Informações</a>
+      <a href="home.html" aria-current="page"><span class="icones" aria-hidden="true"><img src="botao-de-inicio.png"></span>Início</a>
+      <a href="perfil.html"><span class="icones" aria-hidden="true"><img src="config.png"></span>Perfil</a>
+    </div>
+  </nav>
+
+  <script>
+    const alternador = document.querySelector('.menu-alternar');
+    const menu = document.querySelector('.menu-principal');
+    alternador.addEventListener('click', () => {
+      const aberto = menu.classList.toggle('aberto');
+      alternador.setAttribute('aria-expanded', aberto);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova viagem — AeroSync</title>
+  <meta name="description" content="Monte sua viagem executiva: origem, destino, datas e documentos.">
+  <link rel="stylesheet" href="estilo2.css">
+</head>
+<body>
+
+  <header class="cabecalho-site">
+    <div class="caixa cabecalho-site__barra">
+      <a href="home.html" class="marca">
+        <img src="logo.png2.png" alt="" class="marca__icone">
+        AeroSync
+      </a>
+
+      <button class="botao-icone menu-alternar" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">☰</button>
+
+      <nav class="menu-principal" id="menu-principal">
+        <a href="home.html">Início</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="historico.html">Histórico</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="informacoes.html">Informações</a>
+      </nav>
+
+      <div class="icones-cabecalho">
+        <a href="informacoes.html#notificacoes" class="botao-icone" aria-label="Notificações"><img src="sino.png" alt="notificação"></a>
+        <a href="perfil.html" class="botao-icone" aria-label="Meu perfil"><img src="perfil-de-usuario.png" alt="usuario"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="caixa">
+    <div class="cabecalho-pagina">
+      <p class="rotulo">Reserva</p>
+      <h1>Viagem</h1>
+    </div>
+
+    <form class="cartao cartao-formulario" action="viagem-marcada.html" method="get">
+
+      <div class="linha-campo">
+        <div class="campo">
+          <label for="origem">De:</label>
+          <input type="text" id="origem" name="origem" placeholder="Digite Aqui...">
+        </div>
+        <div class="campo">
+          <label for="destino">Para:</label>
+          <input type="text" id="destino" name="destino" placeholder="Digite Aqui...">
+        </div>
+      </div>
+
+      <div class="linha-campo">
+        <div class="campo">
+          <label for="ida">Ida:</label>
+          <input type="date" id="ida" name="ida">
+        </div>
+        <div class="campo">
+          <label for="volta">Volta:</label>
+          <input type="date" id="volta" name="volta">
+        </div>
+      </div>
+
+      <fieldset class="grupo-transporte">
+        <legend class="oculto-visualmente">Tipo de transporte</legend>
+        <div class="segmentado-formulario">
+          <input type="radio" id="transporte-aviao" name="transporte" value="aviao" class="segmentado-formulario__entrada" checked>
+          <label for="transporte-aviao" class="segmentado-formulario__opcao">Avião</label>
+
+          <input type="radio" id="transporte-helicoptero" name="transporte" value="helicoptero" class="segmentado-formulario__entrada">
+          <label for="transporte-helicoptero" class="segmentado-formulario__opcao">Helicóptero</label>
+        </div>
+      </fieldset>
+
+      <div class="linha-campo">
+        <div class="campo">
+          <label for="passageiros">Passageiros</label>
+          <input type="number" id="passageiros" name="passageiros" min="1" value="1">
+        </div>
+        <div class="campo">
+          <label>Empresa</label>
+          <label class="opcao-empresa" for="empresa">
+            <input type="checkbox" id="empresa" name="empresa" value="saers">
+            Saers
+          </label>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Chegada</label>
+        <div class="segmentado-formulario">
+          <input type="radio" id="chegada-aeroporto" name="chegada" value="aeroporto" class="segmentado-formulario__entrada" checked>
+          <label for="chegada-aeroporto" class="segmentado-formulario__opcao">Aeroporto</label>
+
+          <input type="radio" id="chegada-personalizado" name="chegada" value="personalizado" class="segmentado-formulario__entrada">
+          <label for="chegada-personalizado" class="segmentado-formulario__opcao">Personalizado</label>
+        </div>
+      </div>
+
+      <h2 class="subtitulo-secao subtitulo-secao--formulario">Documentos</h2>
+      <div class="linha-checkbox">
+        <label for="doc-passaporte">Passaporte</label>
+        <input type="checkbox" id="doc-passaporte" name="documentos" value="passaporte">
+      </div>
+      <div class="linha-checkbox">
+        <label for="doc-visto">Visto</label>
+        <input type="checkbox" id="doc-visto" name="documentos" value="visto">
+      </div>
+      <div class="linha-checkbox">
+        <label for="doc-rg">RG / CNH</label>
+        <input type="checkbox" id="doc-rg" name="documentos" value="rg">
+      </div>
+      <div class="linha-checkbox">
+        <label for="doc-seguro">Seguro</label>
+        <input type="checkbox" id="doc-seguro" name="documentos" value="seguro">
+      </div>
+
+      <button type="submit" class="botao botao-primario botao-bloco botao-margem-grande">Marcar viagem</button>
+    </form>
+  </main>
+
+  <footer class="rodape-site rodape-espaco">
+    © 2026 AeroSync — Mobilidade executiva.
+  </footer>
+
+  <nav class="menu-inferior" aria-label="Navegação principal">
+    <div class="menu-inferior__lista">
+    <a href="informacoes.html"><span class="icones" aria-hidden="true"><img src="informacoes.png"></span>Informações</a>
+      <a href="home.html" aria-current="page"><span class="icones" aria-hidden="true"><img src="botao-de-inicio.png"></span>Início</a>
+      <a href="perfil.html"><span class="icones" aria-hidden="true"><img src="config.png"></span>Perfil</a>
+    </div>
+  </nav>
+
+  <script>
+    const alternador = document.querySelector('.menu-alternar');
+    const menu = document.querySelector('.menu-principal');
+    alternador.addEventListener('click', () => {
+      const aberto = menu.classList.toggle('aberto');
+      alternador.setAttribute('aria-expanded', aberto);
+    });
+  </script>
+</body>
+</html>

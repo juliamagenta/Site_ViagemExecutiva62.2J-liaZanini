@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informações — AeroSync</title>
+  <meta name="description" content="Perguntas frequentes e central de ajuda da AeroSync.">
+  <link rel="stylesheet" href="estilo2.css">
+</head>
+<body>
+
+  <header class="cabecalho-site">
+    <div class="caixa cabecalho-site__barra">
+      <a href="home.html" class="marca">
+        <img src="logo.png2.png" alt="" class="marca__icone">
+        AeroSync
+      </a>
+
+      <button class="botao-icone menu-alternar" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">☰</button>
+
+      <nav class="menu-principal" id="menu-principal">
+        <a href="home.html">Início</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="historico.html">Histórico</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="informacoes.html" aria-current="page">Informações</a>
+      </nav>
+
+      <div class="icones-cabecalho">
+        <a href="informacoes.html#notificacoes" class="botao-icone" aria-label="Notificações"><img src="sino.png" alt="notificação"></a>
+        <a href="perfil.html" class="botao-icone" aria-label="Meu perfil"><img src="perfil-de-usuario.png" alt="perfil"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="caixa">
+    <div class="cabecalho-pagina">
+      <p class="rotulo">Central de ajuda</p>
+      <h1>Informações</h1>
+    </div>
+
+    <section class="largura-media">
+      <h2 class="subtitulo-secao">Perguntas frequentes</h2>
+      <div class="lista-perguntas">
+        <details class="item-pergunta">
+          <summary>Como altero minha senha corporativa?</summary>
+          <p class="texto-resposta">
+            Acesse sua página de <a href="perfil.html" class="link-destaque">perfil</a> e edite o campo de senha.
+          </p>
+        </details>
+        <details class="item-pergunta">
+          <summary>Como peço ajuda em um imprevisto?</summary>
+          <p class="texto-resposta">
+            Entre em contato pelo telefone (51) 4950-39302 disponível 24 horas.
+          </p>
+        </details>
+        <details class="item-pergunta">
+          <summary>Posso logar com biometria?</summary>
+          <p class="texto-resposta">
+            Sim, ative essa opção em Perfil → Segurança.
+          </p>
+        </details>
+        <details class="item-pergunta">
+          <summary>Posso editar um relatório já enviado?</summary>
+          <p class="texto-resposta">
+            Relatórios enviados podem ser editados em até 24 horas pelo Histórico.
+          </p>
+        </details>
+      </div>
+
+      <h2 class="subtitulo-secao subtitulo-secao--espaco">O que você deseja saber?</h2>
+      <div class="lista-topicos">
+        <a class="item-topico" href="#">Documentação <span aria-hidden="true">→</span></a>
+        <a class="item-topico" href="#">Experiência e segurança <span aria-hidden="true">→</span></a>
+        <a class="item-topico" href="#">Mobilidade executiva <span aria-hidden="true">→</span></a>
+        <a class="item-topico" href="#">Prestação de contas e reembolsos <span aria-hidden="true">→</span></a>
+      </div>
+
+      <h2 id="notificacoes" class="subtitulo-secao subtitulo-secao--espaco">Atualizações recentes</h2>
+      <div class="lista-eventos">
+        <div class="item-evento">
+          <span aria-hidden="true" class="icone-atualizacao">✅</span>
+          <p class="texto-atualizacao">Seu check-in foi realizado com sucesso! Seu voo é "AeroSync 879".</p>
+        </div>
+        <div class="item-evento">
+          <span aria-hidden="true" class="icone-atualizacao">🕗</span>
+          <p class="texto-atualizacao">Seu voo está marcado para as 8:00 no Aeroporto de Congonhas, SP.</p>
+        </div>
+        <div class="item-evento">
+          <span aria-hidden="true" class="icone-atualizacao">🚁</span>
+          <p class="texto-atualizacao">Sua locomoção foi marcada como "Helicóptero 394".</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape-site rodape-espaco">
+    © 2026 AeroSync — Mobilidade executiva.
+  </footer>
+
+  <nav class="menu-inferior" aria-label="Navegação principal">
+    <div class="menu-inferior__lista">
+     <a href="informacoes.html"><span class="icones" aria-hidden="true"><img src="informacoes.png"></span>Informações</a>
+      <a href="home.html" aria-current="page"><span class="icones" aria-hidden="true"><img src="botao-de-inicio.png"></span>Início</a>
+      <a href="perfil.html"><span class="icones" aria-hidden="true"><img src="config.png"></span>Perfil</a>
+    </div>
+  </nav>
+
+  <script>
+    const alternador = document.querySelector('.menu-alternar');
+    const menu = document.querySelector('.menu-principal');
+    alternador.addEventListener('click', () => {
+      const aberto = menu.classList.toggle('aberto');
+      alternador.setAttribute('aria-expanded', aberto);
+    });
+  </script>
+</body>
+</html>

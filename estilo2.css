@@ -1,0 +1,1258 @@
+/* ==========================================================================
+   AEROSYNC — ESTILO (estilo2.css)
+   Cada bloco abaixo está comentado com a página/seção onde é usado.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. FONTES DO GOOGLE FONTS
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap');
+
+
+/* ==========================================================================
+   2. VARIÁVEIS GLOBAIS (cores, fontes, espaçamentos)
+   Usadas em Todas as páginas do site.
+   ========================================================================== */
+
+:root {
+  /* cores roxas (do mais escuro ao mais claro) */
+  --roxo-950: #241536;
+  --roxo-800: #3a2350;
+  --roxo-700: #5e4380;
+  --roxo-500: #7c5fa6;
+  --roxo-400: #a084c4;
+  --roxo-300: #b9a0d4;
+  --roxo-200: #d9c9ec;
+  --roxo-100: #ede3f7;
+
+  /* cores neutras */
+  --creme: #fdf4f2;
+  --tinta: #241536;
+  --tinta-suave: #6b5c7d;
+  --branco: #ffffff;
+
+  /* fontes */
+  --fonte-titulo: 'Fraunces', serif;
+  --fonte-texto: 'Poppins', sans-serif;
+
+  /* formas e sombras */
+  --raio-sm: 10px;
+  --raio-md: 18px;
+  --raio-lg: 28px;
+  --sombra-suave: 0 10px 30px rgba(36, 21, 54, 0.10);
+  --sombra-cartao: 0 6px 18px rgba(36, 21, 54, 0.08);
+}
+
+
+/* ==========================================================================
+   3. RESET E CONFIGURAÇÕES GERAIS
+   Aplica-se ao site inteiro.
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  background: var(--creme);
+  color: var(--tinta);
+  line-height: 1.6;
+  padding-bottom: 84px; /* espaço reservado para o menu inferior fixo */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  color: var(--roxo-950);
+}
+
+.oculto-visualmente {
+  /* esconde da tela mas mantém visível para leitores de tela */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   4. TEXTOS E TÍTULOS GENÉRICOS
+   Usados em várias páginas.
+   ========================================================================== */
+
+.rotulo {
+  /* texto pequeno em maiúsculas, ex: "PARA ONDE", "RESERVA" */
+  font-family: var(--fonte-texto);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--roxo-500);
+}
+
+.cabecalho-pagina {
+  /* cabeçalho centralizado no topo das páginas internas */
+  text-align: center;
+  padding-block: 40px 12px;
+}
+
+.cabecalho-pagina h1 {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+}
+
+.subtitulo-secao {
+  /* subtítulo padrão dentro de cartões e seções (ex: "Documentos", "Perguntas frequentes") */
+  font-size: 1.15rem;
+}
+
+.subtitulo-secao--formulario {
+  /* variação com espaçamento, usada acima de campos de formulário */
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+.subtitulo-secao--espaco {
+  /* variação com espaço maior acima, usada entre blocos de conteúdo */
+  margin-top: 36px;
+}
+
+.texto-legenda-pequena {
+  /* texto pequeno e acinzentado, usado em cartões (histórico, favoritos, agenda) */
+  color: var(--tinta-suave);
+  font-size: 0.88rem;
+}
+
+.texto-suporte {
+  /* parágrafo da seção de suporte */
+  margin-top: 10px;
+  color: var(--tinta-suave);
+}
+
+.link-destaque {
+  /* link roxo em destaque dentro de textos */
+  color: var(--roxo-500);
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   5. LAYOUT UTILITÁRIO (larguras e containers)
+   Usados em várias páginas.
+   ========================================================================== */
+
+.caixa {
+  /* container padrão do site, com largura máxima e respiro nas laterais */
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.largura-media {
+  /* container mais estreito, usado em listas e formulários centralizados
+     (histórico, favoritos, informações) */
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+
+/* ==========================================================================
+   6. CABEÇALHO DO SITE (topo, presente em todas as páginas internas)
+   ========================================================================== */
+
+.cabecalho-site {
+  background: var(--roxo-300);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(36, 21, 54, 0.08);
+}
+
+.cabecalho-site__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+}
+
+.marca {
+  /* logo + nome "AeroSync" */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--roxo-950);
+}
+.marcazinha{
+   display: block;
+  height: 70px;
+  width: 70px;
+  border-radius: 50%;
+}
+.marca__icone {
+  /* imagem da logo */
+  display: block;
+  height: 80px;
+  width: auto;
+  border-radius: 50%;
+}
+.marca__banner {
+  /* imagem do banner */
+  display: block;
+  height: 200px;
+  width: auto;
+  border-radius: 20%;
+}
+
+.menu-principal {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.menu-principal a {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--roxo-500);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.menu-principal a:hover,
+.menu-principal a[aria-current="page"] {
+  border-color: var(--roxo-950);
+}
+
+.icones-cabecalho {
+  /* sino de notificação + ícone de perfil, no canto direito */
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.icones{
+width: 30px;
+  height: 30px;
+}
+.botao-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--roxo-700);
+  font-size: 1.1rem;
+  box-shadow: var(--sombra-cartao);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.botao-icone:hover {
+  transform: translateY(-2px);
+  background: var(--roxo-700);
+  color: var(--branco);
+}
+
+.menu-alternar {
+  /* botão "hambúrguer" que só aparece no celular */
+  display: none;
+}
+
+
+/* ==========================================================================
+   7. MENU INFERIOR ESTILO APP (fixo na base da tela)
+   Presente em todas as páginas internas.
+   ========================================================================== */
+
+.menu-inferior {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: var(--roxo-300);
+  box-shadow: 0 -4px 16px rgba(36, 21, 54, 0.12);
+}
+
+.menu-inferior__lista {
+  max-width: 480px;
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 12px;
+}
+
+.menu-inferior__lista a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--roxo-950);
+  padding: 6px 14px;
+  border-radius: var(--raio-sm);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.menu-inferior__lista a .icone {
+  font-size: 1.15rem;
+}
+
+.menu-inferior__lista a:hover,
+.menu-inferior__lista a[aria-current="page"] {
+  background: var(--roxo-950);
+  color: var(--roxo-100);
+}
+
+
+/* ==========================================================================
+   8. BOTÕES
+   Usados em todas as páginas.
+   ========================================================================== */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--fonte-texto);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.botao-primario {
+  background: var(--roxo-950);
+  color: var(--branco);
+  box-shadow: var(--sombra-cartao);
+}
+
+.botao-primario:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-suave);
+  background: var(--roxo-800);
+}
+
+.botao-secundario {
+  background: var(--branco);
+  color: var(--roxo-950);
+  border: 1.5px solid var(--roxo-300);
+}
+
+.botao-secundario:hover {
+  background: var(--roxo-100);
+  transform: translateY(-2px);
+}
+
+.botao-bloco {
+  /* botão ocupa a largura inteira do elemento pai */
+  width: 100%;
+}
+
+.botao-margem-grande {
+  /* espaço acima do botão — usado no formulário de Viagem */
+  margin-top: 26px;
+}
+
+.botao-margem-media {
+  /* espaço acima do botão — usado no formulário de Agenda */
+  margin-top: 20px;
+}
+
+.botao-sair {
+  /* botão "Sair da conta" no Perfil */
+  margin-top: 14px;
+}
+
+.botao-favorito {
+  /* botão "Reservar novamente" dentro do cartão de favorito */
+  margin-top: 6px;
+}
+
+.segmentado {
+  /* alternador tipo "Avião / Helicóptero" */
+  display: flex;
+  background: var(--roxo-100);
+  border-radius: 999px;
+  padding: 6px;
+  gap: 6px;
+}
+
+.segmentado a {
+  flex: 1;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.segmentado a[aria-current="true"] {
+  background: var(--roxo-950);
+  color: var(--branco);
+}
+
+.segmentado-formulario {
+  /* igual ao .segmentado, mas com <input type="radio"> por trás — clicável de verdade */
+  display: flex;
+  background: var(--roxo-100);
+  border-radius: 999px;
+  padding: 6px;
+  gap: 6px;
+}
+
+.segmentado-formulario__entrada {
+  /* radio real, escondido visualmente (mas continua acessível via teclado/leitor de tela) */
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.segmentado-formulario__opcao {
+  flex: 1;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.segmentado-formulario__entrada:checked + .segmentado-formulario__opcao {
+  background: var(--roxo-950);
+  color: var(--branco);
+}
+
+.segmentado-formulario__entrada:focus-visible + .segmentado-formulario__opcao {
+  outline: 2px solid var(--roxo-500);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   9. CARTÕES GENÉRICOS
+   Usados em várias páginas.
+   ========================================================================== */
+
+.cartao {
+  background: var(--branco);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-cartao);
+  padding: 28px;
+}
+
+.cartao-colorido {
+  background: var(--roxo-700);
+  color: var(--branco);
+  border-radius: var(--raio-lg);
+  padding: 28px;
+}
+
+.cartao-colorido h2 {
+  color: var(--branco);
+}
+
+.cartao-formulario {
+  /* cartão de formulário centralizado, usado em Viagem e Agenda */
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.cartao-formulario--espaco {
+  /* segunda seção de cartão, com respiro acima (ex: "Adicionar evento") */
+  margin-top: 28px;
+}
+
+.cartao-perfil {
+  /* cartão de dados da conta, na página Perfil */
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+
+/* ==========================================================================
+   10. FORMULÁRIOS
+   Usados em Login, Cadastro, Viagem, Agenda e Perfil.
+   ========================================================================== */
+
+.campo {
+  margin-bottom: 18px;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+  color: var(--roxo-950);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--raio-sm);
+  border: 1.5px solid var(--roxo-200);
+  background: var(--branco);
+  font-family: var(--fonte-texto);
+  font-size: 0.95rem;
+  color: var(--tinta);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--roxo-500);
+  box-shadow: 0 0 0 4px var(--roxo-100);
+}
+
+.linha-campo {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.linha-campo .campo {
+  flex: 1;
+  min-width: 180px;
+}
+
+.linha-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--roxo-100);
+}
+
+.linha-checkbox:last-of-type {
+  border-bottom: none;
+}
+
+.linha-checkbox input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--roxo-950);
+}
+
+.grupo-transporte {
+  /* remove a borda padrão do <fieldset> ao redor do segmentado Avião/Helicóptero */
+  border: none;
+  margin-bottom: 18px;
+}
+
+.opcao-empresa {
+  /* checkbox única de empresa (ex: "Saers"), texto colado na caixinha */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.opcao-empresa input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--roxo-950);
+  cursor: pointer;
+}
+
+.formulario-espaco {
+  /* respiro acima do formulário de "Adicionar evento" na Agenda */
+  margin-top: 18px;
+}
+
+
+/* ==========================================================================
+   11. LOGIN E CADASTRO (index.html e cadastro.html)
+   ========================================================================== */
+
+.area-login {
+  min-height: calc(100vh - 84px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 48px;
+  background: var(--roxo-950);
+}
+
+.cartao-login {
+  width: 100%;
+  max-width: 420px;
+  background: var(--branco);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-suave);
+  padding: 36px 32px;
+}
+
+.cartao-login__cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.abas-login {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 26px;
+  background: var(--roxo-100);
+  border-radius: 999px;
+  padding: 6px;
+}
+
+.abas-login a {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.abas-login a[aria-current="true"] {
+  background: var(--roxo-950);
+  color: var(--branco);
+}
+
+.avatar-login {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--roxo-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  color: var(--roxo-500);
+  margin-inline: auto;
+  margin-bottom: 26px;
+}
+
+.texto-rodape-login {
+  /* linha "Ainda não tem conta? / Já tem conta?" no fim do cartão */
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
+
+
+/* ==========================================================================
+   12. PÁGINA INICIAL — home.html
+   ========================================================================== */
+
+.titulo-inicio {
+  /* título "AeroSync" no topo da tela inicial */
+  padding-top: 32px;
+}
+
+.cartao-viagem {
+  /* cartão roxo "Para onde vamos hoje?" */
+  background: var(--roxo-700);
+  color: var(--branco);
+  border-radius: var(--raio-lg);
+  padding: 32px;
+  margin-block: 28px;
+}
+
+.cartao-viagem h2 {
+  color: var(--branco);
+  font-size: 1.6rem;
+}
+
+.cartao-viagem .rotulo {
+  color: var(--roxo-200);
+}
+
+.cartao-viagem .segmentado {
+  margin-block: 20px 14px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.cartao-viagem .segmentado a {
+  color: var(--roxo-100);
+}
+
+.cartao-viagem .segmentado a[aria-current="true"] {
+  background: var(--roxo-950);
+  color: var(--branco);
+}
+
+.busca-viagem {
+  /* barra branca "Para onde você deseja ir?" dentro do cartão de viagem */
+  background: var(--branco);
+  border-radius: 999px;
+  padding: 10px 10px 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--tinta);
+}
+
+.busca-viagem__texto strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.busca-viagem__texto span {
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+}
+
+.busca-viagem .botao-icone {
+  background: var(--roxo-950);
+  color: var(--branco);
+  flex-shrink: 0;
+}
+
+.acoes-rapidas {
+  /* grade com os 3 botões: Histórico, Agenda, Favoritos */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-block: 28px;
+}
+
+.acoes-rapidas a {
+  background: var(--roxo-800);
+  color: var(--roxo-100);
+  border-radius: var(--raio-md);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-align: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.acoes-rapidas a .icone {
+  font-size: 1.5rem;
+}
+
+.acoes-rapidas a:hover {
+  transform: translateY(-4px);
+  background: var(--roxo-950);
+}
+
+.titulo-cartao-economia {
+  /* título "Economia de tempo" dentro do cartão */
+  font-size: 1.3rem;
+}
+
+.texto-economia-intro {
+  /* "Você economizou" dentro do cartão de economia de tempo */
+  margin-top: 14px;
+  color: var(--tinta-suave);
+}
+
+.numero-economia {
+  /* número grande "8h 20min" */
+  font-family: var(--fonte-titulo);
+  font-size: 2.4rem;
+  color: var(--roxo-500);
+  margin: 4px 0;
+}
+
+.legenda-economia {
+  /* "neste mês usando a AeroSync" */
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
+
+.cartao-banner {
+  /* faixa roxa "Priorize seu tempo..." no fim da tela inicial */
+  margin-block: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.icone-banner {
+  font-size: 2.2rem;
+}
+
+.texto-banner {
+  margin: 0;
+  max-width: 36ch;
+}
+
+
+/* ==========================================================================
+   13. PÁGINA VIAGEM — viagem.html
+   ========================================================================== */
+
+/* usa .cartao-formulario, .grupo-transporte, .subtitulo-secao--formulario
+   e .botao-margem-grande, já comentados acima */
+
+
+/* ==========================================================================
+   14. PÁGINA AGENDA — agenda.html
+   ========================================================================== */
+
+.subtitulo-calendario {
+  /* título "Agosto 2026" centralizado */
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.subtitulo-eventos {
+  /* título "Próximos eventos" */
+  font-size: 1.05rem;
+  margin-top: 10px;
+}
+
+.subtitulo-formulario {
+  /* título "Adicionar evento" */
+  font-size: 1.2rem;
+}
+
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  text-align: center;
+  margin-block: 20px;
+}
+
+.calendario .dia-semana {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--roxo-500);
+  text-transform: uppercase;
+}
+
+.calendario .dia {
+  padding: 10px 0;
+  border-radius: 50%;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.calendario .dia.vazio {
+  visibility: hidden;
+}
+
+.calendario .dia.tem-evento {
+  background: var(--roxo-950);
+  color: var(--branco);
+  font-weight: 700;
+}
+
+.lista-eventos {
+  display: grid;
+  gap: 14px;
+  margin-block: 24px;
+}
+
+.item-evento {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: var(--roxo-100);
+  border-radius: var(--raio-md);
+  padding: 16px 20px;
+}
+
+.item-evento .horario-evento {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--roxo-500);
+  min-width: 64px;
+}
+
+.icone-atualizacao {
+  /* emoji ao lado das atualizações (usado também em Informações) */
+  font-size: 1.4rem;
+}
+
+.texto-atualizacao {
+  /* texto da atualização, ao lado do emoji */
+  margin: 0;
+}
+
+
+/* ==========================================================================
+   15. PÁGINA HISTÓRICO — historico.html
+   ========================================================================== */
+
+.linha-abas {
+  /* abas "Este mês / Mês anterior / Tudo" */
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--roxo-200);
+  margin-bottom: 8px;
+}
+
+.linha-abas a {
+  padding-bottom: 12px;
+  font-weight: 600;
+  color: var(--tinta-suave);
+  border-bottom: 2px solid transparent;
+}
+
+.linha-abas a[aria-current="true"] {
+  color: var(--roxo-950);
+  border-color: var(--roxo-950);
+}
+
+.historico-viagens {
+  display: grid;
+  gap: 20px;
+}
+
+.historico-viagens__item {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 20px;
+  background: var(--branco);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-cartao);
+  overflow: hidden;
+}
+
+.historico-viagens__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.historico-viagens__corpo {
+  padding: 18px 20px 18px 0;
+}
+
+.historico-viagens__corpo h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.texto-rota {
+  /* linha "São Paulo → Curitiba" dentro do cartão de histórico */
+  color: var(--tinta-suave);
+}
+
+.historico-viagens__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--tinta-suave);
+  font-size: 0.86rem;
+  margin-top: 8px;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: var(--roxo-100);
+  color: var(--roxo-800);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.divisor-data {
+  font-weight: 700;
+  color: var(--roxo-950);
+  margin-block: 26px 12px;
+  font-size: 1.05rem;
+}
+
+.divisor-data:first-of-type {
+  margin-top: 0;
+}
+
+
+/* ==========================================================================
+   16. PÁGINA FAVORITOS — favoritos.html
+   ========================================================================== */
+
+.grade-favoritos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.cartao-favorito {
+  background: var(--branco);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-cartao);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.cartao-favorito .botao-icone {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  font-size: 0.9rem;
+}
+
+.cartao-favorito .rota {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+
+/* ==========================================================================
+   17. PÁGINA INFORMAÇÕES — informacoes.html
+   ========================================================================== */
+
+.lista-perguntas {
+  display: grid;
+  gap: 14px;
+  margin-block: 28px 40px;
+}
+
+.item-pergunta {
+  background: var(--roxo-100);
+  border-radius: var(--raio-md);
+  padding: 18px 22px;
+  font-weight: 600;
+}
+
+.texto-resposta {
+  /* resposta que aparece ao abrir cada pergunta frequente */
+  font-weight: 400;
+  margin-top: 10px;
+  color: var(--tinta-suave);
+}
+
+.lista-topicos {
+  display: grid;
+  gap: 12px;
+}
+
+.item-topico {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1.5px solid var(--roxo-200);
+  border-radius: var(--raio-md);
+  padding: 16px 20px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.item-topico:hover {
+  border-color: var(--roxo-500);
+  background: var(--roxo-100);
+}
+
+
+/* ==========================================================================
+   18. PÁGINA PERFIL — perfil.html
+   ========================================================================== */
+
+/* usa .cartao-perfil e .botao-sair, já comentados acima */
+
+
+/* ==========================================================================
+   19. SUPORTE E RODAPÉ
+   Presentes em Início e Perfil (suporte) e em todas as páginas (rodapé).
+   ========================================================================== */
+
+.suporte {
+  background: var(--roxo-200);
+  margin-top: 64px;
+  padding-block: 48px;
+}
+
+.suporte__grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.suporte address {
+  font-style: normal;
+  color: var(--tinta-suave);
+  line-height: 1.9;
+}
+
+.rodape-site {
+  background: var(--roxo-950);
+  color: var(--roxo-200);
+  text-align: center;
+  padding-block: 20px;
+  font-size: 0.85rem;
+}
+
+.rodape-espaco {
+  /* espaço acima do rodapé nas páginas sem seção de suporte
+     (Viagem, Agenda, Histórico, Favoritos, Informações) */
+  margin-top: 64px;
+}
+
+
+/* ==========================================================================
+   20. RESPONSIVIDADE (celular e tablet)
+   Ajusta todas as páginas para telas menores.
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .suporte__grade {
+    grid-template-columns: 1fr;
+  }
+
+  .historico-viagens__item {
+    grid-template-columns: 100px 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .menu-principal {
+    position: fixed;
+    inset: 72px 16px auto 16px;
+    background: var(--branco);
+    border-radius: var(--raio-md);
+    box-shadow: var(--sombra-suave);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 22px;
+    gap: 16px;
+    transform: translateY(-12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .menu-principal.aberto {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .menu-alternar {
+    display: inline-flex;
+  }
+
+  .acoes-rapidas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-favoritos {
+    grid-template-columns: 1fr;
+  }
+
+  .historico-viagens__item {
+    grid-template-columns: 1fr;
+  }
+
+  .historico-viagens__item img {
+    height: 140px;
+  }
+
+  .linha-campo {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .acoes-rapidas,
+  .calendario {
+    gap: 10px;
+  }
+
+  .acoes-rapidas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cartao-login {
+    padding: 28px 20px;
+  }
+}
+/* ==========================================================================
+   21. PÁGINA VIAGEM MARCADA — viagem-marcada.html
+   Tela de confirmação exibida depois que a pessoa clica em "Marcar viagem".
+   ========================================================================== */
+ 
+.cartao-confirmacao {
+  /* cartão centralizado com o aviso de sucesso */
+  max-width: 480px;
+  margin-inline: auto;
+  margin-block: 56px;
+  text-align: center;
+}
+ 
+.icone-confirmacao {
+  /* círculo com o "check" verde */
+  width: 76px;
+  height: 76px;
+  margin-inline: auto;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: #9246d9;
+  color: var(--branco);
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+.texto-confirmacao {
+  color: var(--tinta-suave);
+  margin-block: 14px 26px;
+}
+ 
+.acoes-confirmacao {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+ 

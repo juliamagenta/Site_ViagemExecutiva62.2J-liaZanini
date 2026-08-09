@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início — AeroSync</title>
+  <meta name="description" content="Painel inicial da AeroSync: organize voos, agenda e favoritos em um só lugar.">
+  <link rel="stylesheet" href="estilo2.css">
+</head>
+<body>
+
+  <header class="cabecalho-site">
+    <div class="caixa cabecalho-site__barra">
+      <a href="home.html" class="marca">
+        <img src="logo.png2.png" alt="" class="marca__icone">
+        AeroSync
+      </a>
+
+      <button class="botao-icone menu-alternar" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">☰</button>
+
+      <nav class="menu-principal" id="menu-principal">
+        <a href="home.html" aria-current="page">Início</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="historico.html">Histórico</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="informacoes.html">Informações</a>
+      </nav>
+
+      <div class="icones-cabecalho">
+        <a href="informacoes.html#notificacoes" class="botao-icone" aria-label="Notificações"><img src="sino.png" alt="notificação"></a>
+        <a href="perfil.html" class="botao-icone" aria-label="Meu perfil"><img src="perfil-de-usuario.png" alt="perfil"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="caixa">
+
+    <h1 class="titulo-inicio">AeroSync</h1>
+
+    <section class="cartao-viagem" aria-labelledby="titulo-viagem-home">
+      <p class="rotulo">Para onde</p>
+      <h2 id="titulo-viagem-home">Vamos hoje?</h2>
+
+      <div class="segmentado" role="tablist" aria-label="Tipo de transporte">
+        <a href="viagem.html?tipo=aviao" role="tab" aria-current="true">✈ Avião</a>
+        <a href="viagem.html?tipo=helicoptero" role="tab">🚁 Helicóptero</a>
+      </div>
+
+      <a href="viagem.html" class="busca-viagem">
+        <span class="busca-viagem__texto">
+          <strong>Para onde você deseja ir?</strong>
+          <span>Informe os seus dados</span>
+        </span>
+        <span class="botao-icone" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <section class="acoes-rapidas" aria-label="Ações rápidas">
+      <a href="historico.html">
+        <img src="historico.png" alt="" class="icones">
+        Histórico
+      </a>
+      <a href="agenda.html">
+        <img src="agenda.png" alt="" class="icones">
+        Agenda
+      </a>
+      <a href="favoritos.html">
+         <img src="estrela.png" alt="" class="icones">
+        Favoritos
+      </a>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-economia">
+      <h2 id="titulo-economia" class="titulo-cartao-economia">Economia de tempo</h2>
+      <p class="texto-economia-intro">Você economizou</p>
+      <p class="numero-economia">8h 20min</p>
+      <p class="legenda-economia">neste mês usando a AeroSync.</p>
+    </section>
+
+    <section class="cartao-colorido cartao-banner">
+      <span class="icone-banner" aria-hidden="true"></span>
+       <img src="banner.png" alt="" class="marca__banner">
+      <p class="texto-banner">Priorize seu tempo utilizando nossa plataforma de forma prática e simples.</p>
+    </section>
+
+  </main>
+
+  <section class="suporte" aria-labelledby="titulo-suporte">
+    <div class="caixa suporte__grade">
+      <div>
+        <h2 id="titulo-suporte">Suporte</h2>
+        <p class="texto-suporte">Dúvidas ou feedbacks? Fale conosco caso necessário.</p>
+      </div>
+      <address>
+        Telefone: (51) 4950-39302<br>
+        Instagram: @Aerovoos_S<br>
+        <a href="informacoes.html" class="link-destaque">Ver central de informações →</a>
+      </address>
+    </div>
+  </section>
+
+  <footer class="rodape-site">
+    © 2026 AeroSync — Mobilidade executiva.
+  </footer>
+
+  <nav class="menu-inferior" aria-label="Navegação principal">
+    <div class="menu-inferior__lista">
+      <a href="informacoes.html"><span class="icones" aria-hidden="true"><img src="informacoes.png"></span>Informações</a>
+      <a href="home.html" aria-current="page"><span class="icones" aria-hidden="true"><img src="botao-de-inicio.png"></span>Início</a>
+      <a href="perfil.html"><span class="icones" aria-hidden="true"><img src="config.png"></span>Perfil</a>
+    </div>
+  </nav>
+
+  <script>
+    const alternador = document.querySelector('.menu-alternar');
+    const menu = document.querySelector('.menu-principal');
+    alternador.addEventListener('click', () => {
+      const aberto = menu.classList.toggle('aberto');
+      alternador.setAttribute('aria-expanded', aberto);
+    });
+  </script>
+</body>
+</html>

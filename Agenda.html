@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda — AeroSync</title>
+  <meta name="description" content="Organize compromissos e eventos da sua viagem executiva.">
+  <link rel="stylesheet" href="estilo2.css">
+</head>
+<body>
+
+  <header class="cabecalho-site">
+    <div class="caixa cabecalho-site__barra">
+      <a href="home.html" class="marca">
+        <img src="logo.png2.png" alt="" class="marca__icone">
+        AeroSync
+      </a>
+
+      <button class="botao-icone menu-alternar" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">☰</button>
+
+      <nav class="menu-principal" id="menu-principal">
+        <a href="home.html">Início</a>
+        <a href="agenda.html" aria-current="page">Agenda</a>
+        <a href="historico.html">Histórico</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="informacoes.html">Informações</a>
+      </nav>
+
+      <div class="icones-cabecalho">
+        <a href="informacoes.html#notificacoes" class="botao-icone" aria-label="Notificações"><img src="sino.png" alt="notificação"></a>
+        <a href="perfil.html" class="botao-icone" aria-label="Meu perfil"><img src="perfil-de-usuario.png" alt="perfil"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="caixa">
+    <div class="cabecalho-pagina">
+      <p class="rotulo">Compromissos</p>
+      <h1>Agenda</h1>
+    </div>
+
+    <section class="cartao cartao-formulario">
+      <h2 class="subtitulo-calendario">Agosto 2026</h2>
+
+      <div class="calendario" role="table" aria-label="Calendário de agosto de 2026">
+        <span class="dia-semana">seg</span><span class="dia-semana">ter</span><span class="dia-semana">qua</span>
+        <span class="dia-semana">qui</span><span class="dia-semana">sex</span><span class="dia-semana">sab</span><span class="dia-semana">dom</span>
+
+        <span class="dia vazio"></span><span class="dia vazio"></span><span class="dia vazio"></span>
+        <span class="dia vazio"></span><span class="dia vazio"></span>
+        <span class="dia">1</span><span class="dia">2</span>
+
+        <span class="dia">3</span><span class="dia">4</span><span class="dia">5</span><span class="dia">6</span>
+        <span class="dia">7</span><span class="dia">8</span><span class="dia">9</span>
+
+        <span class="dia">10</span><span class="dia">11</span><span class="dia">12</span><span class="dia">13</span>
+        <span class="dia">14</span><span class="dia">15</span><span class="dia">16</span>
+
+        <span class="dia">17</span><span class="dia">18</span><span class="dia">19</span><span class="dia">20</span>
+        <span class="dia">21</span><span class="dia">22</span><span class="dia">23</span>
+
+        <span class="dia tem-evento" aria-current="date">24</span><span class="dia">25</span><span class="dia">26</span>
+        <span class="dia">27</span><span class="dia">28</span><span class="dia">29</span><span class="dia">30</span>
+
+        <span class="dia">31</span>
+      </div>
+
+      <h2 class="subtitulo-eventos">Próximos eventos</h2>
+      <div class="lista-eventos">
+        <div class="item-evento">
+          <span class="horario-evento">19:00</span>
+          <div>
+            <strong>Reunião</strong>
+            <p class="texto-legenda-pequena">Resolver negócios — dia 24</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cartao cartao-formulario cartao-formulario--espaco">
+      <h2 class="subtitulo-formulario">Adicionar evento</h2>
+
+     <form action="evento-marcado.html" method="get" class="formulario-espaco">
+        <div class="campo">
+          <label for="ev-nome">Nome</label>
+          <input type="text" id="ev-nome" name="nome" placeholder="Escreva...">
+        </div>
+        <div class="campo">
+          <label for="ev-compromisso">Compromisso</label>
+          <input type="text" id="ev-compromisso" name="compromisso" placeholder="Escreva...">
+        </div>
+        <div class="linha-campo">
+          <div class="campo">
+            <label for="ev-horario">Horário</label>
+            <input type="time" id="ev-horario" name="horario">
+          </div>
+          <div class="campo">
+            <label for="ev-dia">Dia</label>
+            <input type="date" id="ev-dia" name="dia">
+          </div>
+        </div>
+        <div class="linha-checkbox">
+          <label for="ev-lembrete">Lembrete</label>
+          <input type="checkbox" id="ev-lembrete" name="lembrete">
+        </div>
+        <button type="submit" class="botao botao-primario botao-bloco botao-margem-media">Salvar evento</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape-site rodape-espaco">
+    © 2026 AeroSync — Mobilidade executiva.
+  </footer>
+
+  <nav class="menu-inferior" aria-label="Navegação principal">
+    <div class="menu-inferior__lista">
+       <a href="informacoes.html"><span class="icones" aria-hidden="true"><img src="informacoes.png"></span>Informações</a>
+      <a href="home.html" aria-current="page"><span class="icones" aria-hidden="true"><img src="botao-de-inicio.png"></span>Início</a>
+      <a href="perfil.html"><span class="icones" aria-hidden="true"><img src="config.png"></span>Perfil</a>
+    </div>
+  </nav>
+
+  <script>
+    const alternador = document.querySelector('.menu-alternar');
+    const menu = document.querySelector('.menu-principal');
+    alternador.addEventListener('click', () => {
+      const aberto = menu.classList.toggle('aberto');
+      alternador.setAttribute('aria-expanded', aberto);
+    });
+  </script>
+</body>
+</html>
