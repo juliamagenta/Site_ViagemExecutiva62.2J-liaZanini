@@ -213,6 +213,11 @@ h1, h2, h3 {
   font-weight: 700;
   font-size: 1.4rem;
   color: var(--roxo-950);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.marca:hover{
+  transform: translateY(-4px);
+  animation: 4s;
 }
 .marcazinha{
    display: block;
@@ -233,6 +238,12 @@ h1, h2, h3 {
   height: 200px;
   width: auto;
   border-radius: 20%;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.marca__banner:hover {
+  /* animação do banner */
+   transform: translateY(-4px);
+  animation: 4s;
 }
 
 .menu-principal {
@@ -279,7 +290,7 @@ width: 30px;
 }
 
 .botao-icone:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
   background: var(--roxo-700);
   color: var(--branco);
 }
@@ -478,8 +489,10 @@ width: 30px;
   border-radius: var(--raio-lg);
   box-shadow: var(--sombra-cartao);
   padding: 28px;
-  width: 1100px;
-    height: 300px;
+  width: 100%;
+  max-width: 1100px;
+  height: 300px;
+  position: relative;
 }
 .cartao {
   background: var(--branco);
@@ -698,6 +711,8 @@ width: 30px;
 .flecha{
    width: 10px;
     height: 10px;
+    
+
 }
 .titulo-inicio {
   /* título "AeroSync" no topo da tela inicial */
@@ -827,10 +842,10 @@ width: 30px;
 }
 .gráfico {
     position: absolute;
-    right: 180px;
-    top: 345px;
-    width: 320px;
-    height: 320px;
+    right: 100px;
+    top: 1px;
+    width: 3500px;
+    height: 350px;
 }
 .cartao-banner {
   /* faixa roxa "Priorize seu tempo..." no fim da tela inicial */
@@ -1183,6 +1198,8 @@ width: 30px;
   .historico-viagens__item {
     grid-template-columns: 100px 1fr;
   }
+   
+   
 }
 
 @media (max-width: 700px) {
@@ -1201,7 +1218,18 @@ width: 30px;
     pointer-events: none;
     transition: transform 0.25s ease, opacity 0.25s ease;
   }
-
+  .cartaotempo{
+    height: auto;
+    padding-bottom: 170px;
+  }
+.gráfico{
+     top: auto;
+    bottom: 20px;
+    right: 50%;
+    transform: translateX(50%);
+    width: min(160px, 55vw);
+    height: min(160px, 55vw);
+ }
   .menu-principal.aberto {
     transform: translateY(0);
     opacity: 1;
@@ -1245,6 +1273,19 @@ width: 30px;
 
   .cartao-login {
     padding: 28px 20px;
+  }
+  .cartaotempo {
+    height: auto;
+    padding-bottom: 170px;
+  }
+
+  .gráfico {
+    top: auto;
+    bottom: 20px;
+    right: 50%;
+    transform: translateX(50%);
+    width: min(160px, 55vw);
+    height: min(160px, 55vw);
   }
 }
 /* ==========================================================================
