@@ -709,15 +709,15 @@ width: 30px;
 
 .cartao-viagem .segmentado {
   margin-block: 20px 14px;
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(255, 254, 254, 0.18);
 }
 
 .cartao-viagem .segmentado a {
-  color: var(--roxo-100);
+  color: var(--roxo-800);
 }
 
 .cartao-viagem .segmentado a[aria-current="true"] {
-  background: var(--roxo-950);
+  background: var(--roxo-800);
   color: var(--branco);
 }
 
@@ -744,7 +744,7 @@ width: 30px;
 }
 
 .busca-viagem .botao-icone {
-  background: var(--roxo-950);
+  background: var(--roxo-700);
   color: var(--branco);
   flex-shrink: 0;
 }
@@ -758,8 +758,8 @@ width: 30px;
 }
 
 .acoes-rapidas a {
-  background: var(--roxo-800);
-  color: var(--roxo-100);
+  background: var(--roxo-300);
+  color: var(--roxo-800);
   border-radius: var(--raio-md);
   padding: 20px 12px;
   display: flex;
@@ -778,7 +778,7 @@ width: 30px;
 
 .acoes-rapidas a:hover {
   transform: translateY(-4px);
-  background: var(--roxo-950);
+  background: var(--roxo-500);
 }
 
 .titulo-cartao-economia {
