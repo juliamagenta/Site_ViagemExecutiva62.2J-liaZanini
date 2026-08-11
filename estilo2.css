@@ -1327,4 +1327,12 @@ width: 30px;
   justify-content: center;
   flex-wrap: wrap;
 }
+/* Login e Cadastro não têm menu inferior — remove o espaço reservado pra ele */
+body.sem-menu-inferior {
+  padding-bottom: 0;
+}
+
+body.sem-menu-inferior .area-login {
+  min-height: 100vh;
+}
  
