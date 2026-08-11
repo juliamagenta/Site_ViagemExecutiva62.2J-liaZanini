@@ -56,6 +56,9 @@
   padding: 0;
   box-sizing: border-box;
 }
+header{
+      height: 100px;
+}
 
 html {
   scroll-behavior: smooth;
@@ -213,16 +216,16 @@ h1, h2, h3 {
 }
 .marcazinha{
    display: block;
-  height: 70px;
-  width: 70px;
-  border-radius: 50%;
+  height: 100px;
+  width: 117px;
+  border-radius: 0%;
 }
 .marca__icone {
   /* imagem da logo */
   display: block;
   height: 80px;
   width: auto;
-  border-radius: 50%;
+  border-radius: 100%;
 }
 .marca__banner {
   /* imagem do banner */
@@ -475,6 +478,7 @@ width: 30px;
   border-radius: var(--raio-lg);
   box-shadow: var(--sombra-cartao);
   padding: 28px;
+    
 }
 
 .cartao-colorido {
