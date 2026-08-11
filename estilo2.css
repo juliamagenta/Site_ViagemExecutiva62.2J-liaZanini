@@ -473,12 +473,20 @@ width: 30px;
    Usados em várias páginas.
    ========================================================================== */
 
+.cartaotempo{
+  background: var(--branco);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-cartao);
+  padding: 28px;
+  width: 1100px;
+    height: 300px;
+}
 .cartao {
   background: var(--branco);
   border-radius: var(--raio-lg);
   box-shadow: var(--sombra-cartao);
   padding: 28px;
-    
+  
 }
 
 .cartao-colorido {
@@ -687,7 +695,10 @@ width: 30px;
 /* ==========================================================================
    12. PÁGINA INICIAL — home.html
    ========================================================================== */
-
+.flecha{
+   width: 10px;
+    height: 10px;
+}
 .titulo-inicio {
   /* título "AeroSync" no topo da tela inicial */
   padding-top: 32px;
@@ -809,15 +820,17 @@ width: 30px;
   color: var(--tinta-suave);
   font-size: 0.9rem;
 }
-.gráfico{
-  width: 20rem;
-  height: 20rem;
-  margin-left: 30rem;
-  margin-right: 3rem;
-  flex-shrink: 0;
-      position: relative;
-    top: -120px;
-
+.gráfico img{
+      width: 320px;
+    height: 320px;
+    object-fit: contain;
+}
+.gráfico {
+    position: absolute;
+    right: 180px;
+    top: 345px;
+    width: 320px;
+    height: 320px;
 }
 .cartao-banner {
   /* faixa roxa "Priorize seu tempo..." no fim da tela inicial */
