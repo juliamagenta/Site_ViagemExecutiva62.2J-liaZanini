@@ -1143,7 +1143,7 @@ width: 30px;
    18. PÁGINA PERFIL — perfil.html
    ========================================================================== */
 
-/* usa .cartao-perfil e .botao-sair, já comentados acima */
+/* usa .cartao-perfil e .botao-sair,  */
 
 
 /* ==========================================================================
@@ -1327,7 +1327,7 @@ width: 30px;
   justify-content: center;
   flex-wrap: wrap;
 }
-/* Login e Cadastro não têm menu inferior — remove o espaço reservado pra ele */
+/* Login e Cadastro sem menu inferior — remove o espaço reservado pra ele */
 body.sem-menu-inferior {
   padding-bottom: 0;
 }
